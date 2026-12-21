@@ -19,3 +19,24 @@ Weather app built during the **SheCodes Plus** course (Week 7 – Vanilla Weathe
    - *hosted on Netlify* → link to the Netlify site
 
 > Every push to `main` is automatically redeployed by Netlify.
+
+### Design draft
+
+Background: the Bernese Alps (Eiger, Mönch, Jungfrau) as seen from Thun,
+traced from my own photo and drawn as SVG. The meadow and sky change
+with the weather: sunny, cloudy, rain, snow, alpenglow and night.
+
+![Design preview – six weather variants](docs/design preview/design-preview.png)
+
+🔗 Interactive draft: https://claude.ai/artifact/3wLAGMTvL9tgCLFCu6vAib
+
+**Layout (portrait, mobile first)**
+- Search field for the city at the top
+- Current weather: city, temperature, date/time, humidity, wind, description
+- 5-day forecast panel at the bottom
+- Footer with credits (GitHub, Netlify)
+
+**How the weather switch works**
+- Each weather is a CSS class on the SVG (`.scene.sun`, `.scene.rain`, …)
+- The class only changes CSS variables (colours) and shows/hides layers (sun, moon, rain, snow)
+- Later, JavaScript will set the class based on the API response
