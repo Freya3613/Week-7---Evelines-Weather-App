@@ -1,0 +1,14 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# Plain static HTML site: no framework, no package manager, no build step.
+# The files at the repository root are published as they are.
+[build]
+  publish = "."
+
+# The home page file is named "Index.html" (capital I). Netlify paths are
+# case-sensitive and "/" only resolves to a lowercase "index.html", so serve
+# the existing file at the root URL without renaming it.
+[[redirects]]
+  from = "/"
+  to = "/Index.html"
+  status = 200
