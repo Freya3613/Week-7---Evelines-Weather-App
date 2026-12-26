@@ -171,3 +171,10 @@ footer {
 footer a {
   color: var(--yellow);
 }
+
+/* Kleiner Hinweis zur Katze im Footer */
+.footer-hint {
+  font-size: 11px;
+  opacity: 0.7;
+  margin: 0 0 8px;
+}
