@@ -1,7 +1,9 @@
+/* ========== Farbpalette ========== */
+/* Einmal definiert, überall mit var(--name) verwendbar */
 :root {
-  --navy-dark: #141b33; /* neu: sehr dunkles Navy für die Karte */
+  --navy-dark: #141b33; /* sehr dunkles Navy für die Karte */
   --navy: #1c2747;
-  --indigo-dark: #2e2470; /* neu: dunkles Indigo für die Karte */
+  --indigo-dark: #2e2470; /* dunkles Indigo für die Karte */
   --indigo: #3d2d8e;
   --violet: #6449a8;
   --orchid: #9b50ab;
@@ -24,24 +26,6 @@ body {
 }
 
 /* ========== App-Karte ========== */
-/* Dunkler Verlauf: sehr dunkles Navy → Navy → dunkles Indigo */
-.weather-app {
-  background: linear-gradient(
-    135deg,
-    #141b33 0%,
-    var(--navy) 50%,
-    #2e2470 100%
-  );
-  max-width: 600px;
-  margin: 40px auto;
-  padding: 30px;
-  border-radius: 16px;
-  box-shadow: 0 20px 50px rgba(20, 27, 51, 0.5); /* Schatten hebt die Karte ab */
-}
-
-/* ========== App-Karte ========== */
-/* Die Box, in der die ganze App liegt, zentriert auf der Seite */
-/* ========== App-Karte ========== */
 /* Dunkle Karte, leicht durchscheinend, mit feinem Rand und weichem Schatten */
 .weather-app {
   background: linear-gradient(
@@ -50,16 +34,12 @@ body {
     rgba(46, 36, 112, 0.85) 100%
   );
   backdrop-filter: blur(12px); /* Hintergrund hinter der Karte weichzeichnen */
-  border: 1px solid rgba(255, 255, 255, 0.12); /* feiner heller Rand statt hartem Kontrast */
+  border: 1px solid rgba(255, 255, 255, 0.12); /* feiner heller Rand */
   box-shadow: 0 8px 32px rgba(28, 39, 71, 0.25); /* flacher, weicher Schatten */
   max-width: 600px;
   margin: 40px auto;
   padding: 30px;
   border-radius: 20px;
-}
-/* Wettericon von der API */
-.weather-icon {
-  width: 60px;
 }
 
 /* ========== Suchformular ========== */
@@ -76,21 +56,21 @@ body {
   flex: 1;
   background: var(--indigo);
   color: white;
-  border: 1.5px solid var(--orchid); /* Rahmen in Orchidee */
+  border: 1.5px solid var(--orchid);
   border-radius: 8px;
   padding: 12px 16px;
   font-size: 16px;
+}
+
+/* Platzhaltertext im Eingabefeld etwas heller */
+.search-input::placeholder {
+  color: #ddd;
 }
 
 /* Rahmen leuchtet gelb, wenn man ins Feld klickt */
 .search-input:focus {
   outline: none;
   border-color: var(--yellow);
-}
-
-/* Platzhaltertext im Eingabefeld etwas heller */
-.search-input::placeholder {
-  color: #ddd;
 }
 
 /* Such-Knopf */
@@ -105,11 +85,11 @@ body {
 }
 
 /* ========== Aktuelles Wetter ========== */
-/* Drei Spalten: Ort | Katze | Temperatur */
+/* Drei Spalten: Ort | Katze | Temperatur, alle unten auf einer Linie */
 .current-weather {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-end;
   padding: 25px 0;
 }
 
@@ -119,30 +99,37 @@ body {
   margin: 0;
 }
 
-/* Datum, Beschreibung, Feuchtigkeit, Wind */
+/* Datum, Beschreibung, Feuchtigkeit, Wind (ohne Abstand unten, damit die Linie stimmt) */
 .current-details {
   color: #ccc;
   line-height: 1.6;
+  margin-bottom: 0;
 }
 
-/* Hervorgehobene Werte (66%, 3 km/h) in Gelb */
+/* Hervorgehobene Werte (Feuchtigkeit, Wind) in Gelb */
 .current-details strong {
   color: var(--yellow);
 }
 
 /* Katzenbild in der Mitte */
 .weather-cat {
-  width: 150px;
+  width: 120px;
 }
 
-/* Temperatur: Icon, Zahl und Einheit nebeneinander */
+/* Temperatur: Icon und Zahl auf gleicher Höhe */
 .current-temperature {
   display: flex;
   align-items: center;
 }
 
+/* Platz für das Wettericon, ohne zusätzlichen Textabstand */
 .current-temperature-icon {
-  font-size: 40px;
+  display: flex;
+}
+
+/* Eigenes Wettericon */
+.weather-icon {
+  width: 120px;
 }
 
 /* Grosse Zahl */
@@ -154,7 +141,8 @@ body {
 /* °C klein und oben */
 .current-temperature-unit {
   font-size: 22px;
-  align-self: flex-start;
+  align-self: center; /* auf Höhe der Zahl statt ganz oben im Block */
+  margin-bottom: 35px; /* schiebt das °C an die Oberkante der Zahl */
 }
 
 /* ========== Footer ========== */
@@ -167,14 +155,14 @@ footer {
   border-top: 1px solid var(--violet);
 }
 
-/* Links im Footer in Gelb */
-footer a {
-  color: var(--yellow);
-}
-
-/* Kleiner Hinweis zur Katze im Footer */
+/* Kleiner Hinweis zur Katze */
 .footer-hint {
   font-size: 11px;
   opacity: 0.7;
   margin: 0 0 8px;
+}
+
+/* Links im Footer in Gelb */
+footer a {
+  color: var(--yellow);
 }
