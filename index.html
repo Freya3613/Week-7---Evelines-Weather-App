@@ -9,11 +9,13 @@
   <body>
     <div class="weather-app">
       <header>
-        <form class="search-form">
+        <form class="search-form" id="search-form">
           <input
             type="search"
             placeholder="Enter a city.."
             class="search-input"
+            id="search-input"
+            required
           />
           <input type="submit" value="Search" class="search-button" />
         </form>
@@ -21,10 +23,11 @@
 
       <main class="current-weather">
         <div>
-          <h1 class="current-city">Thun</h1>
+          <h1 class="current-city" id="city">Thun</h1>
           <p class="current-details">
-            Saturday 16:27, scattered clouds <br />
-            Humidity: <strong>66%</strong>, Wind: <strong>3 km/h</strong>
+            <span id="time"></span>, <span id="description"></span> <br />
+            Humidity: <strong id="humidity"></strong>, Wind:
+            <strong id="wind-speed"></strong>
           </p>
         </div>
 
@@ -32,11 +35,12 @@
           src="images/Cat/katze-sommer.svg"
           alt="Weather cat"
           class="weather-cat"
+          id="weather-cat"
         />
 
         <div class="current-temperature">
-          <span class="current-temperature-icon">☀️</span>
-          <span class="current-temperature-value">12</span>
+          <span class="current-temperature-icon" id="icon"></span>
+          <span class="current-temperature-value" id="temperature"></span>
           <span class="current-temperature-unit">°C</span>
         </div>
       </main>
@@ -56,5 +60,8 @@
         >
       </footer>
     </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="index.js"></script>
   </body>
 </html>
