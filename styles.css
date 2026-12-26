@@ -1,0 +1,132 @@
+/* ========== Farbpalette ========== */
+/* Einmal definiert, überall mit var(--name) verwendbar */
+:root {
+  --navy: #1c2747;
+  --indigo: #3d2d8e;
+  --violet: #6449a8;
+  --orchid: #9b50ab;
+  --yellow: #dcb22f;
+}
+
+/* ========== Seite ========== */
+/* Dunkler Hintergrund und Standardschrift für die ganze Seite */
+body {
+  background: var(--navy);
+  color: white;
+  font-family: Arial, sans-serif;
+  margin: 0;
+}
+
+/* ========== App-Karte ========== */
+/* Die Box, in der die ganze App liegt, zentriert auf der Seite */
+.weather-app {
+  background: var(--indigo);
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 30px;
+  border-radius: 16px;
+}
+
+/* ========== Suchformular ========== */
+/* Eingabefeld und Knopf nebeneinander, Linie darunter */
+.search-form {
+  display: flex;
+  gap: 10px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid var(--violet);
+}
+
+/* Eingabefeld: nimmt den restlichen Platz ein */
+.search-input {
+  flex: 1;
+  background: var(--violet);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 16px;
+}
+
+/* Platzhaltertext im Eingabefeld etwas heller */
+.search-input::placeholder {
+  color: #ddd;
+}
+
+/* Such-Knopf */
+.search-button {
+  background: var(--orchid);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* ========== Aktuelles Wetter ========== */
+/* Drei Spalten: Ort | Katze | Temperatur */
+.current-weather {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 0;
+}
+
+/* Ortsname */
+.current-city {
+  font-size: 40px;
+  margin: 0;
+}
+
+/* Datum, Beschreibung, Feuchtigkeit, Wind */
+.current-details {
+  color: #ccc;
+  line-height: 1.6;
+}
+
+/* Hervorgehobene Werte (66%, 3 km/h) in Gelb */
+.current-details strong {
+  color: var(--yellow);
+}
+
+/* Katzenbild in der Mitte */
+.weather-cat {
+  width: 150px;
+}
+
+/* Temperatur: Icon, Zahl und Einheit nebeneinander */
+.current-temperature {
+  display: flex;
+  align-items: center;
+}
+
+.current-temperature-icon {
+  font-size: 40px;
+}
+
+/* Grosse Zahl */
+.current-temperature-value {
+  font-size: 70px;
+  font-weight: bold;
+}
+
+/* °C klein und oben */
+.current-temperature-unit {
+  font-size: 22px;
+  align-self: flex-start;
+}
+
+/* ========== Footer ========== */
+/* Credits unten, Linie darüber */
+footer {
+  text-align: center;
+  font-size: 14px;
+  color: #ccc;
+  padding-top: 20px;
+  border-top: 1px solid var(--violet);
+}
+
+/* Links im Footer in Gelb */
+footer a {
+  color: var(--yellow);
+}
