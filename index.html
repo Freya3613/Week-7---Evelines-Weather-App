@@ -4,6 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Eveline's Weather App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -12,7 +18,7 @@
         <form class="search-form" id="search-form">
           <input
             type="search"
-            placeholder="Enter a city.."
+            placeholder="Enter a city – the cat shows you the weather 🐱"
             class="search-input"
             id="search-input"
             required
@@ -21,34 +27,38 @@
         </form>
       </header>
 
-      <main class="current-weather">
-        <div>
-          <h1 class="current-city" id="city">Thun</h1>
-          <p class="current-details">
-            <span id="time"></span>, <span id="description"></span> <br />
-            Humidity: <strong id="humidity"></strong>, Wind:
-            <strong id="wind-speed"></strong>
-          </p>
-        </div>
+      <main>
+        <section class="current-weather">
+          <!-- Ort, Uhrzeit, Feuchtigkeit, Wind -->
+          <div class="current-info">
+            <h1 class="current-city" id="city"></h1>
+            <p class="current-time" id="time"></p>
+            <p class="current-details">
+              Humidity: <strong id="humidity"></strong><br />
+              Wind: <strong id="wind-speed"></strong>
+            </p>
+          </div>
 
-        <img
-          src="images/Cat/katze-sommer.svg"
-          alt="Weather cat"
-          class="weather-cat"
-          id="weather-cat"
-        />
+          <!-- Grosses Wettericon mit Beschreibung darunter -->
+          <div class="current-condition">
+            <div id="icon"></div>
+            <p class="current-description" id="description"></p>
+          </div>
 
-        <div class="current-temperature">
-          <span class="current-temperature-icon" id="icon"></span>
-          <span class="current-temperature-value" id="temperature"></span>
-          <span class="current-temperature-unit">°C</span>
-        </div>
+          <!-- Temperatur -->
+          <div class="current-temperature">
+            <span class="current-temperature-value" id="temperature"></span>
+            <span class="current-temperature-unit">°C</span>
+          </div>
+
+          <!-- Katze passend zu Wetter und Jahreszeit -->
+          <img src="" alt="Weather cat" class="weather-cat" id="weather-cat" />
+        </section>
+
+        <section class="forecast" id="forecast"></section>
       </main>
 
       <footer>
-        <p class="footer-hint">
-          🐱 Check out the funny cat when you enter Swiss towns
-        </p>
         This project was coded by
         <a href="https://github.com/Freya3613" target="_blank">Eveline Gloor</a
         >, is
